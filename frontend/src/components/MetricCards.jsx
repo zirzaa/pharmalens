@@ -42,29 +42,29 @@ export default function MetricCards() {
         return (
           <div
             key={metric.label}
-            className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-200 hover:border-slate-300"
+            className="flex h-full flex-col justify-between rounded-2xl border border-[#E8DFDF] bg-white/90 p-6 shadow-[0_1px_2px_rgba(127,29,29,0.05)] backdrop-blur-md transition-colors duration-200 hover:border-[#D8C5C5]"
           >
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B5E5E]">
                 {metric.label}
               </span>
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-slate-50 text-slate-500">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
                 <Icon className="h-4 w-4" strokeWidth={1.75} />
               </div>
             </div>
 
             <div className="mt-4">
               <div className="flex flex-wrap items-baseline gap-1.5">
-                <span className="font-mono text-[28px] font-bold leading-none tracking-tight text-[#0F172A] tabular-nums">
+                <span className="text-[28px] font-bold leading-none tracking-tight text-[#1E1B1B] tabular-nums">
                   {metric.value}
                 </span>
                 {metric.detail && (
-                  <span className="font-mono text-xs font-medium text-[#64748B]">
+                  <span className="text-xs font-medium text-[#6B5E5E]">
                     ({metric.detail})
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-xs text-[#64748B]">{metric.sublabel}</p>
+              <p className="mt-2 text-xs text-[#6B5E5E]">{metric.sublabel}</p>
             </div>
           </div>
         );

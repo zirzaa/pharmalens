@@ -4,23 +4,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        brand: {
-          DEFAULT: '#2563EB',
-          hover: '#1D4ED8',
-          soft: '#EFF6FF',
+        maroon: {
+          DEFAULT: '#7F1D1D',
+          hover: '#6B1717',
+          rosewood: '#881337',
+          tint: '#FDF2F4',
+          soft: '#FBF5F5',
+          border: '#EEDADA',
         },
-        clinical: {
-          bg: '#F8FAFC',
-          surface: '#FFFFFF',
-          border: '#E2E8F0',
-          frame: '#F1F5F9',
-          text: '#0F172A',
-          muted: '#64748B',
+        surface: {
+          card: 'rgba(255, 255, 255, 0.9)',
+          border: '#E8DFDF',
+          hover: '#D8C5C5',
+          text: '#1E1B1B',
+          muted: '#6B5E5E',
         },
+      },
+      boxShadow: {
+        clinical: '0 1px 2px rgba(127, 29, 29, 0.05)',
       },
       animation: {
         'fade-in': 'fadeIn 0.25s ease-out forwards',
