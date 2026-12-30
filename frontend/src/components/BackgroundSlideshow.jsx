@@ -1,35 +1,22 @@
-import { useEffect, useState } from 'react';
 import bg1 from '../assets/bg-1.jpg';
 import bg2 from '../assets/bg-2.jpg';
 import bg3 from '../assets/bg-3.jpg';
 import bg4 from '../assets/bg-4.jpg';
 
-const SLIDES = [
+export const BACKGROUND_SLIDES = [
   { src: bg1, alt: 'Fasilitas rumah sakit modern' },
   { src: bg2, alt: 'Lini produksi botol farmasi' },
   { src: bg3, alt: 'Konveyor produksi kapsul obat' },
   { src: bg4, alt: 'Rak penyimpanan sediaan farmasi' },
 ];
 
-const SLIDE_INTERVAL_MS = 6000;
-
-export default function BackgroundSlideshow() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-    }, SLIDE_INTERVAL_MS);
-
-    return () => clearInterval(timer);
-  }, []);
-
+export default function BackgroundSlideshow({ activeIndex }) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#5C1F26]"
     >
-      {SLIDES.map((slide, index) => (
+      {BACKGROUND_SLIDES.map((slide, index) => (
         <img
           key={slide.alt}
           src={slide.src}
@@ -40,9 +27,11 @@ export default function BackgroundSlideshow() {
         />
       ))}
 
-      {/* Wash merah marun soft yang lebih ringan agar gambar bg-1 s.d. bg-4 makin jelas */}
+      {/* Wash merah marun soft agar foto tetap menonjol */}
       <div className="absolute inset-0 bg-[#6B212A]/25" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#4A141B]/52 via-[#6B212A]/16 to-[#3D1116]/48" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#3B0F1A]/60 via-[#6B212A]/16 to-[#3D1116]/48" />
+      {/* Penguat kontras halus dari kiri ke kanan di area atas (Hero) */}
+      <div className="absolute inset-x-0 top-0 h-[360px] bg-gradient-to-r from-[#3B0F1A]/60 via-[#3B0F1A]/30 to-transparent" />
     </div>
   );
 }

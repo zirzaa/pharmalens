@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import BackgroundSlideshow from './components/BackgroundSlideshow.jsx';
+import BackgroundSlideshow, {
+  BACKGROUND_SLIDES,
+} from './components/BackgroundSlideshow.jsx';
 import Navbar from './components/Navbar.jsx';
 import MetricCards from './components/MetricCards.jsx';
 import ImageUploader from './components/ImageUploader.jsx';
@@ -19,6 +21,7 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 const ALLOWED_EXT_REGEX = /\.(jpe?g|png|webp)$/i;
 const MAX_HISTORY_ITEMS = 50;
+const SLIDE_INTERVAL_MS = 6000;
 
 function loadSavedHistory() {
   try {
@@ -79,6 +82,16 @@ export default function App() {
   const [error, setError] = useState(null);
 
   const [history, setHistory] = useState(loadSavedHistory);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Pergantian slide background otomatis setiap 6 detik (reset saat dipilih manual)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActiveSlide((prev) => (prev + 1) % BACKGROUND_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => clearTimeout(timer);
+  }, [activeSlide]);
 
   // Simpan riwayat inspeksi ke localStorage
   useEffect(() => {
@@ -254,21 +267,50 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      <BackgroundSlideshow />
+      <BackgroundSlideshow activeIndex={activeSlide} />
       <Navbar healthStatus={healthStatus} apiUrl={API_BASE_URL} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-7 sm:px-6 lg:px-8">
-        {/* Hero Intro — gaya 2 baris modern */}
-        <div className="pb-1">
-          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] md:text-4xl">
-            <span className="block">Deteksi cacat fisik obat</span>
-            <span className="block">
-              lebih <span className="text-rose-200">cepat dan presisi</span>
-            </span>
-          </h2>
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-base">
-            Unggah foto close-up tablet atau kapsul untuk inspeksi visual otomatis berbasis Vision Transformer. Hasil klasifikasi Good atau Defective langsung keluar lengkap dengan rekomendasi quality control.
-          </p>
+        {/* Hero Intro — gaya 2 baris modern dengan indikator slide di kanan */}
+        <div className="flex flex-col justify-between gap-4 pb-1 sm:flex-row sm:items-end">
+          <div className="relative">
+            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-sm md:text-4xl">
+              <span className="block">Deteksi cacat fisik obat</span>
+              <span className="block">
+                lebih <span className="text-rose-200">cepat dan presisi</span>
+              </span>
+            </h2>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/90 drop-shadow-sm md:text-base">
+              Unggah foto close-up tablet atau kapsul untuk inspeksi visual otomatis berbasis Vision Transformer. Hasil klasifikasi Good atau Defective langsung keluar lengkap dengan rekomendasi quality control.
+            </p>
+          </div>
+
+          {/* 4 titik indikator slide background (klik untuk pindah manual) */}
+          <div
+            role="tablist"
+            aria-label="Pilih latar belakang"
+            className="flex shrink-0 items-center gap-2 sm:pb-1.5"
+          >
+            {BACKGROUND_SLIDES.map((slide, index) => {
+              const isActive = index === activeSlide;
+              return (
+                <button
+                  key={slide.alt}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Tampilkan latar ${index + 1}: ${slide.alt}`}
+                  title={slide.alt}
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#4A141B] ${
+                    isActive
+                      ? 'w-6 bg-white'
+                      : 'w-2 bg-white/40 hover:bg-white/70'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
 
         {/* Hero Metric Cards */}
