@@ -27,7 +27,7 @@ export default function BackgroundSlideshow() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FAF7F7]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#5C1F26]"
     >
       {SLIDES.map((slide, index) => (
         <img
@@ -35,14 +35,14 @@ export default function BackgroundSlideshow() {
           src={slide.src}
           alt=""
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-            index === activeIndex ? 'opacity-100' : 'opacity-0'
+            index === activeIndex ? 'opacity-55' : 'opacity-0'
           }`}
         />
       ))}
 
-      {/* Overlay putih semi-transparan agar teks, kartu, dan metrik tetap sangat terbaca */}
-      <div className="absolute inset-0 bg-white/75 backdrop-blur-[2px]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-[#FBF5F5]/45" />
+      {/* Wash merah marun soft agar foto bg-1 sampai bg-4 tetap terlihat jelas (~50%) */}
+      <div className="absolute inset-0 bg-[#6B212A]/45 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#4E161D]/55 via-[#6B212A]/25 to-[#3D1116]/65" />
     </div>
   );
 }

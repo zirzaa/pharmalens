@@ -22,7 +22,7 @@ export default function Navbar({ healthStatus, apiUrl }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E8DFDF] bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-white/60 bg-white/95 shadow-[0_1px_3px_rgba(61,17,22,0.08)] backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Identity with Custom Logo */}
         <div className="flex items-center gap-3">

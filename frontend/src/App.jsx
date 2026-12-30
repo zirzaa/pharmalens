@@ -258,17 +258,17 @@ export default function App() {
       <Navbar healthStatus={healthStatus} apiUrl={API_BASE_URL} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-7 sm:px-6 lg:px-8">
-        {/* Hero Intro Ringkas */}
+        {/* Hero Intro Ringkas — teks putih jelas di atas background marun soft */}
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-[#1E1B1B] sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] sm:text-2xl">
               Inspeksi Kualitas Fisik Tablet &amp; Kapsul
             </h2>
-            <p className="mt-1 text-sm text-[#6B5E5E]">
+            <p className="mt-1 text-sm text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
               Deteksi otomatis cacat visual (retak, gumpil, noda warna, goresan, penyet) menggunakan Vision Transformer.
             </p>
           </div>
-          <span className="hidden items-center gap-1.5 rounded-full border border-[#E8DFDF] bg-white/90 px-3 py-1 text-[11px] font-medium text-[#6B5E5E] backdrop-blur-md sm:inline-flex tabular-nums">
+          <span className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md sm:inline-flex tabular-nums">
             API: {API_BASE_URL}
           </span>
         </div>
@@ -298,15 +298,15 @@ export default function App() {
         <HistoryTable history={history} onClearHistory={handleClearHistory} />
       </main>
 
-      <footer className="mt-8 border-t border-[#E8DFDF] bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-[#6B5E5E] sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p className="font-semibold text-[#1E1B1B]">
+      <footer className="mt-8 border-t border-white/15 bg-[#4A141B]/55 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/85 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <p className="font-semibold text-white">
             PharmaLens{' '}
-            <span className="font-normal text-[#6B5E5E]">
+            <span className="font-normal text-white/80">
               — Project-Based Learning Computer Vision | Muhammad Apzirza Rafi (24106050077)
             </span>
           </p>
-          <p className="text-[11px] font-medium text-[#7F1D1D] tabular-nums">
+          <p className="text-[11px] font-medium text-[#FCE7EB] tabular-nums">
             ViT-Base · MVTec AD · 91.53% Acc
           </p>
         </div>

@@ -42,7 +42,7 @@ export default function MetricCards() {
         return (
           <div
             key={metric.label}
-            className="flex h-full flex-col justify-between rounded-2xl border border-[#E8DFDF] bg-white/90 p-6 shadow-[0_1px_2px_rgba(127,29,29,0.05)] backdrop-blur-md transition-colors duration-200 hover:border-[#D8C5C5]"
+            className="flex h-full flex-col justify-between rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]"
           >
             <div className="flex items-center justify-between gap-3">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B5E5E]">
