@@ -35,36 +35,36 @@ export default function MetricCards() {
   return (
     <section
       aria-label="Metrik Performa Model"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-3 lg:grid-cols-4"
     >
       {METRICS.map((metric) => {
         const Icon = metric.icon;
         return (
           <div
             key={metric.label}
-            className="flex h-full flex-col justify-between rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]"
+            className="flex items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/95 px-4 py-3 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]"
           >
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B5E5E]">
+            <div className="min-w-0">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6B5E5E]">
                 {metric.label}
               </span>
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
-                <Icon className="h-4 w-4" strokeWidth={1.75} />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <div className="flex flex-wrap items-baseline gap-1.5">
-                <span className="text-[28px] font-bold leading-none tracking-tight text-[#1E1B1B] tabular-nums">
+              <div className="mt-1 flex flex-wrap items-baseline gap-1">
+                <span className="text-xl font-bold leading-none tracking-tight text-[#1E1B1B] tabular-nums">
                   {metric.value}
                 </span>
                 {metric.detail && (
-                  <span className="text-xs font-medium text-[#6B5E5E]">
+                  <span className="text-[11px] font-medium text-[#6B5E5E]">
                     ({metric.detail})
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-xs text-[#6B5E5E]">{metric.sublabel}</p>
+              <p className="mt-1 truncate text-[11px] text-[#6B5E5E]">
+                {metric.sublabel}
+              </p>
+            </div>
+
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
+              <Icon className="h-4 w-4" strokeWidth={1.75} />
             </div>
           </div>
         );

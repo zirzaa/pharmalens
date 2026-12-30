@@ -35,14 +35,14 @@ export default function BackgroundSlideshow() {
           src={slide.src}
           alt=""
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-            index === activeIndex ? 'opacity-55' : 'opacity-0'
+            index === activeIndex ? 'opacity-75' : 'opacity-0'
           }`}
         />
       ))}
 
-      {/* Wash merah marun soft agar foto bg-1 sampai bg-4 tetap terlihat jelas (~50%) */}
-      <div className="absolute inset-0 bg-[#6B212A]/45 backdrop-blur-[1px]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#4E161D]/55 via-[#6B212A]/25 to-[#3D1116]/65" />
+      {/* Wash merah marun soft yang lebih ringan agar gambar bg-1 s.d. bg-4 makin jelas */}
+      <div className="absolute inset-0 bg-[#6B212A]/25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#4A141B]/52 via-[#6B212A]/16 to-[#3D1116]/48" />
     </div>
   );
 }

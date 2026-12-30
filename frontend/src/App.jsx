@@ -257,18 +257,21 @@ export default function App() {
       <BackgroundSlideshow />
       <Navbar healthStatus={healthStatus} apiUrl={API_BASE_URL} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-7 sm:px-6 lg:px-8">
-        {/* Hero Intro Ringkas — teks putih jelas di atas background marun soft */}
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-7 sm:px-6 lg:px-8">
+        {/* Hero Intro — gaya 2 baris modern */}
+        <div className="flex flex-col justify-between gap-4 pb-1 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] sm:text-2xl">
-              Inspeksi Kualitas Fisik Tablet &amp; Kapsul
+            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] md:text-4xl">
+              <span className="block">Deteksi cacat fisik obat</span>
+              <span className="block">
+                lebih <span className="text-rose-200">cepat dan presisi</span>
+              </span>
             </h2>
-            <p className="mt-1 text-sm text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
-              Deteksi otomatis cacat visual (retak, gumpil, noda warna, goresan, penyet) menggunakan Vision Transformer.
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-base">
+              Unggah foto close-up tablet atau kapsul untuk inspeksi visual otomatis berbasis Vision Transformer. Hasil klasifikasi Good atau Defective langsung keluar lengkap dengan rekomendasi quality control.
             </p>
           </div>
-          <span className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md sm:inline-flex tabular-nums">
+          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md sm:inline-flex tabular-nums">
             API: {API_BASE_URL}
           </span>
         </div>
