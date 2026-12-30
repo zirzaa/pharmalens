@@ -4,7 +4,7 @@ export default function HistoryTable({ history, onClearHistory }) {
   return (
     <section
       aria-label="Riwayat Inspeksi Sesi"
-      className="rounded-2xl border border-[#E2E8F0] bg-white p-6"
+      className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-200 hover:border-slate-300"
     >
       {/* Header */}
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
