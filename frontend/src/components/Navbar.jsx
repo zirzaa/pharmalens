@@ -1,8 +1,7 @@
-import { Cpu, AlertCircle } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 
 export default function Navbar({ healthStatus, apiUrl }) {
-  const { state, device, modelLoaded, error } = healthStatus;
+  const { state } = healthStatus;
 
   const isConnected = state === 'connected';
   const isChecking = state === 'checking';
@@ -32,55 +31,28 @@ export default function Navbar({ healthStatus, apiUrl }) {
             className="h-9 w-auto shrink-0 object-contain"
           />
           <div className="leading-tight">
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold tracking-tight text-[#1E1B1B] sm:text-lg">
-                PharmaLens
-              </h1>
-              <span className="hidden rounded-md border border-[#EEDADA] bg-[#FDF2F4] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#7F1D1D] sm:inline-block">
-                QC v1.0
-              </span>
-            </div>
+            <h1 className="text-base font-bold tracking-tight text-[#1E1B1B] sm:text-lg">
+              PharmaLens
+            </h1>
             <p className="text-xs text-[#6B5E5E]">
               AI Pharmaceutical Visual Quality Control
             </p>
           </div>
         </div>
 
-        {/* Backend Status Indicators */}
-        <div className="flex items-center gap-2.5">
-          {isConnected && device && (
-            <div
-              className="hidden items-center gap-1.5 rounded-full border border-[#E8DFDF] bg-white/90 px-2.5 py-1 text-xs font-medium text-[#6B5E5E] sm:flex"
-              title={`Endpoint API: ${apiUrl}`}
-            >
-              <Cpu className="h-3.5 w-3.5 text-[#7F1D1D]/70" strokeWidth={1.75} />
-              <span className="uppercase tabular-nums">{device}</span>
-            </div>
-          )}
-
-          {isConnected && !modelLoaded && (
-            <div
-              className="hidden items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 md:flex"
-              title={error || 'Bobot exp7_vit_best.pth belum ditemukan di folder backend/'}
-            >
-              <AlertCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Model Missing</span>
-            </div>
-          )}
-
-          <div
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold transition-colors duration-200 ${badgeClass}`}
-            title={
-              isConnected
-                ? `Backend terhubung (${apiUrl})`
-                : isChecking
-                  ? `Menghubungi ${apiUrl}`
-                  : `Tidak dapat terhubung ke ${apiUrl}`
-            }
-          >
-            <span className={`h-2 w-2 rounded-full ${dotClass}`} />
-            <span>{statusLabel}</span>
-          </div>
+        {/* Backend Status Indicator */}
+        <div
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold transition-colors duration-200 ${badgeClass}`}
+          title={
+            isConnected
+              ? `Backend terhubung (${apiUrl})`
+              : isChecking
+                ? `Menghubungi ${apiUrl}`
+                : `Tidak dapat terhubung ke ${apiUrl}`
+          }
+        >
+          <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+          <span>{statusLabel}</span>
         </div>
       </div>
     </header>

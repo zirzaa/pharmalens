@@ -259,21 +259,16 @@ export default function App() {
 
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-7 sm:px-6 lg:px-8">
         {/* Hero Intro — gaya 2 baris modern */}
-        <div className="flex flex-col justify-between gap-4 pb-1 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] md:text-4xl">
-              <span className="block">Deteksi cacat fisik obat</span>
-              <span className="block">
-                lebih <span className="text-rose-200">cepat dan presisi</span>
-              </span>
-            </h2>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-base">
-              Unggah foto close-up tablet atau kapsul untuk inspeksi visual otomatis berbasis Vision Transformer. Hasil klasifikasi Good atau Defective langsung keluar lengkap dengan rekomendasi quality control.
-            </p>
-          </div>
-          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md sm:inline-flex tabular-nums">
-            API: {API_BASE_URL}
-          </span>
+        <div className="pb-1">
+          <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] md:text-4xl">
+            <span className="block">Deteksi cacat fisik obat</span>
+            <span className="block">
+              lebih <span className="text-rose-200">cepat dan presisi</span>
+            </span>
+          </h2>
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-base">
+            Unggah foto close-up tablet atau kapsul untuk inspeksi visual otomatis berbasis Vision Transformer. Hasil klasifikasi Good atau Defective langsung keluar lengkap dengan rekomendasi quality control.
+          </p>
         </div>
 
         {/* Hero Metric Cards */}
@@ -303,14 +298,11 @@ export default function App() {
 
       <footer className="mt-8 border-t border-white/15 bg-[#4A141B]/55 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-white/85 sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p className="font-semibold text-white">
-            PharmaLens{' '}
-            <span className="font-normal text-white/80">
-              — Project-Based Learning Computer Vision | Muhammad Apzirza Rafi (24106050077)
-            </span>
+          <p className="font-medium text-white">
+            PharmaLens: Klasifikasi Citra Kualitas Fisik Obat Sediaan Tablet dan Kapsul Berbasis Deep Learning
           </p>
-          <p className="text-[11px] font-medium text-[#FCE7EB] tabular-nums">
-            ViT-Base · MVTec AD · 91.53% Acc
+          <p className="shrink-0 text-[11px] font-medium text-[#FCE7EB]">
+            Informatika UIN Sunan Kalijaga Yogyakarta
           </p>
         </div>
       </footer>
