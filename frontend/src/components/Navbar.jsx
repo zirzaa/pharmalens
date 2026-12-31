@@ -27,10 +27,10 @@ export default function Navbar({ healthStatus, apiUrl }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-[#FDF7F7]/95 to-[#FCEEEF]/95"
       />
-      {/* Pola ilustrasi garis farmasi sangat halus */}
+      {/* Pola ilustrasi garis farmasi */}
       <div
         aria-hidden="true"
-        className="navbar-pharma-pattern pointer-events-none absolute inset-0 opacity-[0.055]"
+        className="navbar-pharma-pattern pointer-events-none absolute inset-0 opacity-[0.14]"
       />
 
       <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">

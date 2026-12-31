@@ -44,7 +44,7 @@ export default function InspectionResult({ result, isAnalyzing }) {
         aria-hidden="true"
         className="card-clinical-dots pointer-events-none absolute inset-0"
       />
-      <BlisterBottleWatermark className="absolute -bottom-3 -right-2 h-36 w-44 text-[#7F1D1D] opacity-[0.03]" />
+      <BlisterBottleWatermark className="absolute -bottom-3 -right-2 h-36 w-44 text-[#7F1D1D] opacity-[0.095]" />
 
       {/* Card Header (tanpa duplikasi badge waktu inferensi) */}
       <div className="relative z-10 mb-6">

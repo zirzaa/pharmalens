@@ -56,7 +56,7 @@ export default function MetricCards() {
             />
             <MetricCardWatermark
               variant={metric.watermark}
-              className="absolute -bottom-3 -right-2 h-16 w-16 text-[#7F1D1D] opacity-[0.035]"
+              className="absolute -bottom-3 -right-2 h-16 w-16 text-[#7F1D1D] opacity-[0.10]"
             />
 
             <div className="relative z-10 min-w-0">
