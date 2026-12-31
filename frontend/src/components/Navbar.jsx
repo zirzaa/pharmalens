@@ -21,8 +21,19 @@ export default function Navbar({ healthStatus, apiUrl }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#881337]/15 bg-gradient-to-r from-white/95 via-[#FDF8F8]/90 to-[#F9ECEE]/90 shadow-[0_1px_12px_rgba(136,19,55,0.06)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 overflow-hidden border-b border-[#881337]/12 bg-white/90 shadow-[0_1px_12px_rgba(136,19,55,0.06)] backdrop-blur-md">
+      {/* Gradasi horizontal halus putih ke soft rose */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-[#FDF7F7]/95 to-[#FCEEEF]/95"
+      />
+      {/* Pola ilustrasi garis farmasi sangat halus */}
+      <div
+        aria-hidden="true"
+        className="navbar-pharma-pattern pointer-events-none absolute inset-0 opacity-[0.055]"
+      />
+
+      <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Identity with Custom Logo */}
         <div className="flex items-center gap-3">
           <img

@@ -9,6 +9,7 @@ import {
   FileImage,
   Loader2,
 } from 'lucide-react';
+import { BlisterBottleWatermark } from './PharmaWatermarks.jsx';
 
 export default function InspectionResult({ result, isAnalyzing }) {
   const [barWidths, setBarWidths] = useState({ Good: 0, Defective: 0 });
@@ -37,9 +38,16 @@ export default function InspectionResult({ result, isAnalyzing }) {
   const isGood = result?.label === 'Good';
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.06)] backdrop-blur-sm transition-all duration-200 hover:border-[#EEDADA] hover:shadow-md">
+      {/* Tekstur dot-grid klinis & watermark blister/botol samar */}
+      <div
+        aria-hidden="true"
+        className="card-clinical-dots pointer-events-none absolute inset-0"
+      />
+      <BlisterBottleWatermark className="absolute -bottom-3 -right-2 h-36 w-44 text-[#7F1D1D] opacity-[0.03]" />
+
       {/* Card Header (tanpa duplikasi badge waktu inferensi) */}
-      <div className="mb-6">
+      <div className="relative z-10 mb-6">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-5 items-center rounded border border-[#EEDADA] bg-[#FDF2F4] px-1.5 text-[10px] font-bold text-[#7F1D1D] tabular-nums">
             02
@@ -54,7 +62,7 @@ export default function InspectionResult({ result, isAnalyzing }) {
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-1 flex-col">
+      <div className="relative z-10 flex flex-1 flex-col">
         {isAnalyzing ? (
           <div className="flex min-h-[340px] flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#EEDADA] bg-[#FDF2F4]/60 px-6 py-12 text-center">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#EEDADA] bg-white text-[#7F1D1D] shadow-[0_1px_2px_rgba(127,29,29,0.05)]">

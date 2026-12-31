@@ -1,4 +1,5 @@
 import { Cpu, Target, Activity, Layers } from 'lucide-react';
+import { MetricCardWatermark } from './PharmaWatermarks.jsx';
 
 const METRICS = [
   {
@@ -7,6 +8,7 @@ const METRICS = [
     detail: 'patch16-224',
     sublabel: 'Fine-tuned Hugging Face ViT',
     icon: Cpu,
+    watermark: 'molecule',
   },
   {
     label: 'Test Accuracy',
@@ -14,6 +16,7 @@ const METRICS = [
     detail: null,
     sublabel: 'Evaluasi 118 citra MVTec AD',
     icon: Target,
+    watermark: 'tablet',
   },
   {
     label: 'Macro F1-Score',
@@ -21,6 +24,7 @@ const METRICS = [
     detail: null,
     sublabel: 'Klasifikasi biner Good / Defective',
     icon: Activity,
+    watermark: 'capsule',
   },
   {
     label: 'Total Parameters',
@@ -28,6 +32,7 @@ const METRICS = [
     detail: null,
     sublabel: 'Full fine-tuning 2 kelas',
     icon: Layers,
+    watermark: 'bottle',
   },
 ];
 
@@ -42,9 +47,19 @@ export default function MetricCards() {
         return (
           <div
             key={metric.label}
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/80 bg-white/95 px-4 py-3 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]"
+            className="relative flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 px-4 py-3 shadow-[0_2px_8px_rgba(61,17,22,0.06)] backdrop-blur-sm transition-all duration-200 hover:border-[#EEDADA] hover:shadow-md"
           >
-            <div className="min-w-0">
+            {/* Tekstur dot-grid klinis & watermark farmasi samar */}
+            <div
+              aria-hidden="true"
+              className="card-clinical-dots pointer-events-none absolute inset-0"
+            />
+            <MetricCardWatermark
+              variant={metric.watermark}
+              className="absolute -bottom-3 -right-2 h-16 w-16 text-[#7F1D1D] opacity-[0.035]"
+            />
+
+            <div className="relative z-10 min-w-0">
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#6B5E5E]">
                 {metric.label}
               </span>
@@ -63,7 +78,7 @@ export default function MetricCards() {
               </p>
             </div>
 
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
+            <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
               <Icon className="h-4 w-4" strokeWidth={1.75} />
             </div>
           </div>

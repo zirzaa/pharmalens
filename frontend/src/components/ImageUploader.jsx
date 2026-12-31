@@ -7,6 +7,7 @@ import {
   ScanLine,
   AlertTriangle,
 } from 'lucide-react';
+import { CapsuleTabletWatermark } from './PharmaWatermarks.jsx';
 
 function formatBytes(bytes) {
   if (!bytes) return '0 B';
@@ -65,9 +66,16 @@ export default function ImageUploader({
   };
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.06)] backdrop-blur-sm transition-all duration-200 hover:border-[#EEDADA] hover:shadow-md">
+      {/* Tekstur dot-grid klinis & watermark kapsul/tablet samar */}
+      <div
+        aria-hidden="true"
+        className="card-clinical-dots pointer-events-none absolute inset-0"
+      />
+      <CapsuleTabletWatermark className="absolute -bottom-4 -right-3 h-36 w-44 text-[#7F1D1D] opacity-[0.03]" />
+
       {/* Card Header */}
-      <div className="mb-6 flex items-start justify-between gap-3">
+      <div className="relative z-10 mb-6 flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-flex h-5 items-center rounded border border-[#EEDADA] bg-[#FDF2F4] px-1.5 text-[10px] font-bold text-[#7F1D1D] tabular-nums">
@@ -105,7 +113,7 @@ export default function ImageUploader({
       />
 
       {/* Dropzone or Compact Unified Preview */}
-      <div className="flex flex-1 flex-col justify-center">
+      <div className="relative z-10 flex flex-1 flex-col justify-center">
         {!file ? (
           <button
             type="button"
@@ -225,7 +233,7 @@ export default function ImageUploader({
       {error && (
         <div
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-3 text-xs leading-relaxed text-[#9F1239]"
+          className="relative z-10 mt-4 flex items-start gap-2.5 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-3 text-xs leading-relaxed text-[#9F1239]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
           <p>{error}</p>
@@ -237,7 +245,7 @@ export default function ImageUploader({
         type="button"
         onClick={onAnalyze}
         disabled={!file || isAnalyzing}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D1D] px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#6B1717] focus:outline-none focus:ring-2 focus:ring-[#7F1D1D]/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[#EFE8E8] disabled:text-[#9A8C8C]"
+        className="relative z-10 mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#7F1D1D] px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#6B1717] focus:outline-none focus:ring-2 focus:ring-[#7F1D1D]/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[#EFE8E8] disabled:text-[#9A8C8C]"
       >
         {isAnalyzing ? (
           <>

@@ -4,10 +4,16 @@ export default function HistoryTable({ history, onClearHistory }) {
   return (
     <section
       aria-label="Riwayat Inspeksi Sesi"
-      className="rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-[#EEDADA]"
+      className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-[0_2px_8px_rgba(61,17,22,0.06)] backdrop-blur-sm transition-all duration-200 hover:border-[#EEDADA] hover:shadow-md"
     >
+      {/* Tekstur dot-grid klinis sangat halus */}
+      <div
+        aria-hidden="true"
+        className="card-clinical-dots pointer-events-none absolute inset-0"
+      />
+
       {/* Header */}
-      <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div className="relative z-10 mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EEDADA] bg-[#FBF5F5] text-[#7F1D1D]">
             <History className="h-4 w-4" strokeWidth={1.75} />
@@ -39,6 +45,7 @@ export default function HistoryTable({ history, onClearHistory }) {
       </div>
 
       {/* Empty State or Table */}
+      <div className="relative z-10">
       {history.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#E8DFDF] bg-[#FBF5F5]/70 px-4 py-8 text-center">
           <p className="text-xs font-semibold text-[#1E1B1B]">
@@ -124,6 +131,7 @@ export default function HistoryTable({ history, onClearHistory }) {
           </table>
         </div>
       )}
+      </div>
     </section>
   );
 }
