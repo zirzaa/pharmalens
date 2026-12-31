@@ -34,14 +34,18 @@ export default function Navbar({ healthStatus, apiUrl }) {
       />
 
       <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Identity with Custom Logo */}
-        <div className="flex items-center gap-3">
+        {/* Brand Identity with Custom Logo & soft fading white halo */}
+        <div className="relative flex items-center gap-3 py-0.5">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full bg-[radial-gradient(ellipse_at_40%_50%,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.9)_55%,rgba(255,255,255,0)_100%)] blur-[2px]"
+          />
           <img
             src={logoImg}
             alt="Logo PharmaLens"
-            className="h-9 w-auto shrink-0 object-contain"
+            className="relative z-10 h-9 w-auto shrink-0 object-contain"
           />
-          <div className="leading-tight">
+          <div className="relative z-10 leading-tight">
             <h1 className="text-base font-bold tracking-tight text-[#1E1B1B] sm:text-lg">
               PharmaLens
             </h1>
